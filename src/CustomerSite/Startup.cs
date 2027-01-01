@@ -1,6 +1,7 @@
 // Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT License. See LICENSE file in the project root for license information.
 
+namespace Marketplace.SaaS.Accelerator.CustomerSite;
 using Azure.Identity;
 using Marketplace.SaaS.Accelerator.CustomerSite.Controllers;
 using Marketplace.SaaS.Accelerator.CustomerSite.WebHook;
@@ -29,8 +30,10 @@ using Microsoft.Marketplace.SaaS;
 using System;
 using System.Diagnostics;
 using System.Reflection;
+using Microsoft.AspNetCore.Authentication.JwtBearer;// Added
+using Microsoft.Identity.Web;  //Added
+using ClaimConstants = Marketplace.SaaS.Accelerator.Services.Utilities.ClaimConstants;
 
-namespace Marketplace.SaaS.Accelerator.CustomerSite;
 
 /// <summary>
 /// Defines the <see cref="Startup" />.
