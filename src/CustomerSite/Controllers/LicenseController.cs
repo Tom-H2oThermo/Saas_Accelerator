@@ -64,8 +64,8 @@ public class LicenseController : ControllerBase
         return Ok(new
         {
             isLicensed = true,
-            planId = activeSubscription.AmpPlanId,
-            subscriptionId = activeSubscription.AmpSubscriptionId
+            planId = activeSubscription.AmpplanId,
+            subscriptionId = activeSubscription.AmpsubscriptionId
         });
     }
 }
