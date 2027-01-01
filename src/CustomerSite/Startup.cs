@@ -107,6 +107,11 @@ public class Startup
                 options.TokenValidationParameters.NameClaimType = ClaimConstants.CLAIM_SHORT_NAME;
                 options.TokenValidationParameters.ValidateIssuer = false;
             });
+        services.AddAuthentication()
+            .AddMicrosoftIdentityWebApi(
+                Configuration.GetSection("AzureAd"), 
+                JwtBearerDefaults.AuthenticationScheme
+            );
         services
             .AddTransient<IClaimsTransformation, CustomClaimsTransformation>()
             .AddScoped<ExceptionHandlerAttribute>()
