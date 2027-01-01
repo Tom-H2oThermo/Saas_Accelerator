@@ -117,6 +117,16 @@ public class Startup
             .AddScoped<ExceptionHandlerAttribute>()
             .AddScoped<RequestLoggerActionFilter>();
 
+        services.AddCors(options =>
+            {
+                options.AddPolicy("ExcelAddInPolicy", builder =>
+                {
+                    builder.WithOrigins("https://h2othermo.com")
+                   .AllowAnyHeader()
+                   .WithMethods("GET", "OPTIONS");
+                });
+            });
+
         if (!Uri.TryCreate(config.FulFillmentAPIBaseURL, UriKind.Absolute, out var fulfillmentBaseApi)) 
         {
             fulfillmentBaseApi = new Uri("https://marketplaceapi.microsoft.com/api");
