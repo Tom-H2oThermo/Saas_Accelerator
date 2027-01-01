@@ -46,8 +46,8 @@ public class LicenseController : ControllerBase
                      && s.SubscriptionStatus == "Subscribed")
             .Select(s => new
             {
-                s.AmpSubscriptionId,
-                s.AmpPlanId,
+                s.AmpsubscriptionId,
+                s.AmpplanId,
                 s.SubscriptionStatus
             })
             .FirstOrDefaultAsync();
