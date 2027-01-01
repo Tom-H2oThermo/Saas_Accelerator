@@ -172,7 +172,10 @@ public class Startup
         app.UseHttpsRedirection();
         app.UseStaticFiles();
         app.UseCookiePolicy();
+        app.UseRouting();
+        app.UseCors("ExcelAddInPolicy");
         app.UseAuthentication();
+        app.UseAuthorization();
         app.UseMvc(routes =>
         {
             routes.MapRoute(
